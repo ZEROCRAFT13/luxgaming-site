@@ -1,0 +1,189 @@
+:root {
+  --ink: #16181d;
+  --ink-soft: #4a4f5a;
+  --line: #e3e5ea;
+  --bg: #ffffff;
+  --bg-soft: #f5f6f8;
+  --accent: #b8892e;
+  --accent-ink: #ffffff;
+  --dark: #111317;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--bg);
+  font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+}
+
+a { color: inherit; }
+
+.wrap {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* header */
+.site-header {
+  background: var(--dark);
+  color: #fff;
+}
+.site-header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+  gap: 16px;
+}
+.logo {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  font-size: 17px;
+}
+.nav { display: flex; gap: 20px; align-items: center; font-size: 14px; }
+.nav a { text-decoration: none; opacity: 0.85; }
+.nav a:hover { opacity: 1; }
+
+.btn {
+  display: inline-block;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 500;
+  text-decoration: none;
+  opacity: 1 !important;
+}
+.btn:hover { filter: brightness(1.08); }
+
+/* hero */
+.hero {
+  background: var(--dark);
+  color: #fff;
+  padding: 72px 0 88px;
+}
+.hero .eyebrow {
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+  margin: 0 0 12px;
+}
+.hero h1 {
+  font-size: clamp(26px, 4.4vw, 38px);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+  margin: 0 0 20px;
+  font-weight: 700;
+}
+.hero p { color: #c9ccd3; max-width: 640px; margin: 0; }
+
+/* sections */
+.section { padding: 64px 0; }
+.section.soft { background: var(--bg-soft); }
+.section h2 {
+  font-size: 24px;
+  margin: 0 0 24px;
+  padding-left: 14px;
+  border-left: 4px solid var(--accent);
+  line-height: 1.4;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+.card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 22px 22px 18px;
+}
+.card h3 { margin: 0 0 8px; font-size: 17px; }
+.card p { margin: 0; color: var(--ink-soft); font-size: 15px; }
+
+table.profile {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+table.profile th,
+table.profile td {
+  text-align: left;
+  vertical-align: top;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+}
+table.profile th {
+  width: 9em;
+  color: var(--ink-soft);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.contact-box {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 24px;
+}
+.contact-box p { margin: 0 0 12px; }
+.contact-box p:last-child { margin-bottom: 0; }
+
+/* policy document */
+.doc { padding-top: 48px; padding-bottom: 72px; max-width: 800px; }
+.doc h1 { font-size: 30px; margin: 0 0 6px; }
+.doc .meta { color: var(--ink-soft); font-size: 14px; margin: 0 0 32px; }
+.doc h2 {
+  font-size: 19px;
+  margin: 40px 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+.doc h3 { font-size: 16px; margin: 20px 0 6px; }
+.doc ul { padding-left: 1.4em; }
+.doc li { margin: 4px 0; }
+.doc a { color: #8a6416; }
+
+/* footer */
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 24px 0;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.site-footer .wrap {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 560px) {
+  .cards { grid-template-columns: 1fr; }
+  .nav .hide-sm { display: none; }
+  table.profile th { width: auto; display: block; padding-bottom: 0; border-bottom: none; }
+  table.profile td { display: block; padding-top: 4px; }
+}
+
+.brand-logo { display: block; height: 26px; width: auto; margin: 2px 0 14px; }
+.sub { color: var(--ink-soft); font-size: 14px; }
+.btn { white-space: nowrap; }
+@media (max-width: 560px) {
+  .logo { font-size: 15px; }
+  .btn { padding: 7px 14px; font-size: 13px; }
+}
+@media (max-width: 560px) {
+  .logo { font-size: 14px; white-space: nowrap; }
+  .site-header .wrap { padding: 0 16px; }
+}
